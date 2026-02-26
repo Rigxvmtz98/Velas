@@ -1,0 +1,312 @@
+Velas
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vela y Luz • Velas Artesanales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #fdfaf5;
+      color: #2d1e12;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.8rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(253,250,245,0.95), rgba(253,250,245,0.85));
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      color: #4a3728;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 2.5rem;
+      text-decoration: none;
+      color: #4a3728;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #8b5e3c;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1.5px;
+      bottom: -4px;
+      left: 0;
+      background-color: #c89f7e;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 140px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 5% 6rem;
+      background: linear-gradient(135deg, #fff8f0 0%, #fdfaf5 100%);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 5.8rem);
+      color: #3f2a1f;
+      margin-bottom: 1.2rem;
+      line-height: 0.95;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      color: #6b5544;
+    }
+
+    .gallery {
+      padding: 4rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .candle-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .candle-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.12);
+    }
+
+    .candle-card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .candle-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .info {
+      padding: 1.6rem 1.8rem;
+      text-align: center;
+    }
+
+    .info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+      color: #3f2a1f;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #8b5e3c;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-section {
+      background: #3f2a1f;
+      color: #f5e9d8;
+      padding: 7rem 5% 8rem;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-section p {
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.2rem;
+      opacity: 0.92;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.4rem;
+      background: #c89f7e;
+      color: #2d1e12;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      margin: 0.6rem;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .btn:hover {
+      background: #dfa66e;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(200,159,126,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #c89f7e;
+      color: #c89f7e;
+    }
+
+    .btn-outline:hover {
+      background: #c89f7e;
+      color: #2d1e12;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #8b6f55;
+      font-size: 0.95rem;
+      background: #fdfaf5;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1.4rem 6%;
+      }
+      nav a {
+        margin-left: 1.4rem;
+        font-size: 0.95rem;
+      }
+      .hero {
+        padding: 6rem 5% 5rem;
+      }
+      .hero h1 {
+        font-size: 3.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">Vela y Luz</a>
+    <nav>
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#velas">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <h1>Velas que cuentan historias</h1>
+      <p>Hechas a mano con amor, esencias naturales y mucho cariño en cada detalle.</p>
+    </section>
+
+    <section class="gallery" id="velas">
+      <!-- Aquí irían tus fotos reales – solo puse placeholders -->
+      <div class="candle-card">
+        <img src="https://images.unsplash.com/photo-1603006905003-0c4e0f3e0764?w=800" alt="Vela de lavanda">
+        <div class="info">
+          <h3>Lavanda & Miel</h3>
+          <div class="price">$420 MXN</div>
+        </div>
+      </div>
+
+      <div class="candle-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Vela de vainilla">
+        <div class="info">
+          <h3>Vainilla & Canela</h3>
+          <div class="price">$380 MXN</div>
+        </div>
+      </div>
+
+      <div class="candle-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4cb0d?w=800" alt="Vela de eucalipto">
+        <div class="info">
+          <h3>Eucalipto & Menta</h3>
+          <div class="price">$450 MXN</div>
+        </div>
+      </div>
+
+      <div class="candle-card">
+        <img src="https://images.unsplash.com/photo-1603006905886-d9e0e5e9f9d5?w=800" alt="Vela de café">
+        <div class="info">
+          <h3>Café & Naranja</h3>
+          <div class="price">$400 MXN</div>
+        </div>
+      </div>
+
+      <!-- Puedes agregar 4–8 velas más aquí -->
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <h2>¿Te gustaría tener tu propia luz?</h2>
+      <p>Escríbenos y platiquemos sobre aromas, colores, tamaños y cualquier idea que tengas en mente.</p>
+      
+      <a href="https://wa.me/528112345678?text=Hola%21%20Me%20encantaron%20tus%20velas%20artesanales%20😍" class="btn" target="_blank">
+        Escribir por WhatsApp
+      </a>
+      <a href="mailto:hola@velayluz.com" class="btn btn-outline">
+        Enviarme un correo
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Vela y Luz – Hecho con cariño en Monterrey</p>
+  </footer>
+
+  <script>
+    // Pequeño efecto para resaltar menú al hacer scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('header').classList.toggle('sticky', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
